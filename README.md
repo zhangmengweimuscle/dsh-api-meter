@@ -10,7 +10,7 @@ DeepSeek Harness 的 Web UI 插件：在侧边栏里随时看到 **API 用了多
 它读本机的会话日志做 token 统计（不猜、不估算），再用你配置的 API Key 读 DeepSeek 的 `/user/balance` 余额。不做任何模型调用，不上传任何数据。
 
 <p align="center">
-  <img src="docs/preview.svg" alt="API 用量面板示意" width="760">
+  <img src="docs/preview.svg" alt="API 用量面板示意" width="800">
 </p>
 
 ## 能做什么
