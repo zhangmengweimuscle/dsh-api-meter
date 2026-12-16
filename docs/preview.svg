@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" role="img" aria-label="API 用量与余额面板示意">
+  <defs>
+    <style>
+      .bg { fill: #0e1014; }
+      .side { fill: #13161b; }
+      .line { stroke: #232730; stroke-width: 1; }
+      .panel { fill: #171a21; stroke: #2a2f3a; stroke-width: 1; }
+      .btn { fill: #1e2230; stroke: #2b3140; stroke-width: 1; }
+      .t { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+      .title { font-size: 15px; font-weight: 600; fill: #e8ebf1; }
+      .label { font-size: 12.5px; fill: #9aa3b2; }
+      .value { font-size: 12.5px; fill: #e8ebf1; font-family: "Cascadia Mono", Consolas, monospace; }
+      .muted { font-size: 11.5px; fill: #7d8696; }
+      .section { font-size: 11px; fill: #7d8696; letter-spacing: 0.06em; }
+      .badge { font-size: 12.5px; fill: #e8ebf1; }
+      .badgeval { font-size: 11.5px; fill: #8891a1; font-family: "Cascadia Mono", Consolas, monospace; }
+      .sideItem { font-size: 12px; fill: #5f6878; }
+      .ok { fill: #57b47a; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="760" height="470" rx="10"/>
+  <rect class="side" x="0" y="0" width="236" height="470" rx="10"/>
+  <rect x="230" y="0" width="6" height="470" class="side"/>
+  <line class="line" x1="236" y1="0" x2="236" y2="470"/>
+
+  <!-- sidebar placeholders -->
+  <text class="t sideItem" x="18" y="34">会话</text>
+  <text class="t sideItem" x="18" y="60">API 用量监控插件</text>
+  <text class="t sideItem" x="18" y="86">修复状态路由 400</text>
+  <text class="t sideItem" x="18" y="112">升级 DSH 后的同步</text>
+
+  <!-- panel -->
+  <rect class="panel" x="252" y="34" width="486" height="404" rx="12"/>
+  <text class="t title" x="272" y="66">API 用量与余额</text>
+  <circle cx="704" cy="58" r="11" fill="none" stroke="#3a4150"/>
+  <path d="M699.5 58a4.5 4.5 0 1 1 1.4 3.2M699.5 58h1.6" fill="none" stroke="#9aa3b2" stroke-width="1.4" stroke-linecap="round"/>
+
+  <text class="t label" x="272" y="98">请求数</text>          <text class="t value" x="716" y="98" text-anchor="end">9,105</text>
+  <text class="t label" x="272" y="120">最近一分钟</text>     <text class="t value" x="716" y="120" text-anchor="end">3.5k tok/min</text>
+  <text class="t label" x="272" y="142">输入（未缓存）</text> <text class="t value" x="716" y="142" text-anchor="end">5,734,045</text>
+  <text class="t label" x="272" y="164">缓存命中</text>       <text class="t value" x="716" y="164" text-anchor="end">3,539,138,688</text>
+  <text class="t label" x="272" y="186">缓存写入</text>       <text class="t value" x="716" y="186" text-anchor="end">0</text>
+  <text class="t label" x="272" y="208">输出</text>           <text class="t value" x="716" y="208" text-anchor="end">6,208,010</text>
+  <text class="t label" x="272" y="230">合计</text>           <text class="t value" x="716" y="230" text-anchor="end">3,551,080,743</text>
+  <text class="t label" x="272" y="252">预估费用</text>       <text class="t value" x="716" y="252" text-anchor="end">71.02 CNY</text>
+  <text class="t label" x="272" y="274">统计起点</text>       <text class="t muted" x="716" y="274" text-anchor="end">2026/12/16 13:05:37</text>
+  <text class="t label" x="272" y="296">最近活动</text>       <text class="t muted" x="716" y="296" text-anchor="end">2026/12/16 13:08:35</text>
+
+  <line class="line" x1="272" y1="312" x2="716" y2="312"/>
+
+  <text class="t section" x="272" y="334">按模型</text>
+  <rect x="272" y="344" width="444" height="46" rx="9" fill="none" stroke="#242935"/>
+  <text class="t badge" x="284" y="363">deepseek-flash</text>
+  <text class="t badgeval" x="704" y="363" text-anchor="end">3.55B</text>
+  <text class="t muted" x="284" y="380">输入 5.7M · 缓存命中 3.54B · 输出 6.2M · deepseek-official</text>
+
+  <line class="line" x1="272" y1="406" x2="716" y2="406"/>
+
+  <text class="t section" x="272" y="426">账户余额</text>
+
+  <!-- footer action -->
+  <rect class="btn" x="12" y="388" width="212" height="42" rx="11"/>
+  <rect x="25" y="402" width="14" height="14" rx="3" fill="none" stroke="#c9ced9" stroke-width="1.5"/>
+  <circle cx="32" cy="409" r="2.2" fill="#c9ced9"/>
+  <text class="t badge" x="48" y="414">API 用量</text>
+  <text class="t badgeval" x="214" y="414" text-anchor="end">12.3k tok · 110.00 CNY</text>
+
+  <circle cx="26" cy="450" r="5" fill="none" stroke="#8a93a3" stroke-width="1.4"/>
+  <text class="t sideItem" x="42" y="454">设置</text>
+
+  <text class="t muted" x="742" y="462" text-anchor="end">界面示意 · 数值为示例</text>
+</svg>

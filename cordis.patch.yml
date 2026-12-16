@@ -1,0 +1,22 @@
+# dsh-api-meter bundle layer.
+#
+# The row installs the host half; the package's own `dsh.client` declaration adds
+# the browser half to the Web composition. Uncomment `config` to change any
+# default — see README.md for every field.
+
+- insert:
+    - id: api-meter
+      name: dsh-api-meter
+      # config:
+      #   apiKeyEnv: DEEPSEEK_API_KEY
+      #   baseURL: https://api.deepseek.com
+      #   balancePath: /user/balance
+      #   balancePollMs: 60000
+      #   reportLocale: zh
+      #   lowBalanceThreshold: 0
+      #   logIntervalMs: 0
+      #   prices:
+      #     - model: deepseek-flash
+      #       input: 2
+      #       cacheRead: 0.5
+      #       output: 8

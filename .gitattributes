@@ -1,0 +1,4 @@
+# The package is published from this repository; keep LF in every artifact so
+# the committed lib/ matches what CI builds on Linux.
+* text=auto eol=lf
+*.cmd text eol=crlf

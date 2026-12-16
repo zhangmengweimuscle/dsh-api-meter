@@ -1,0 +1,9 @@
+node_modules/
+.pnpm-store/
+.vite/
+.vite-temp/
+coverage/
+*.tgz
+*.log
+.DS_Store
+Thumbs.db
