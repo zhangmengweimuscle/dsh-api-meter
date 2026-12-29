@@ -127,7 +127,7 @@ const CSS = `
   max-height: 60vh;
   overflow: hidden;
   border-radius: 12px;
-  background: var(--dsw-specific-menu);
+  background: var(--dsw-alias-bg-overlay);
   box-shadow: var(--dsw-elevation-prominent);
 }
 .${HEADER_CLASS} {

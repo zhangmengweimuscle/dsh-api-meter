@@ -6,8 +6,8 @@
  *   (services, brands, event names), never a bundled copy.
  * - `lib/client.js` — the browser half. It is a closure-factory artifact that
  *   registers itself through `window.__ModuleLoader__`, so it keeps the shared
- *   platform modules (React and the UI primitives) external and inlines only
- *   its own code and the wire contract.
+ *   platform baseline modules (React) external and inlines only its own code,
+ *   the wire contract, and the plugin-owned icons and popover controls.
  *
  * @module dsh-api-meter/tsdown.config
  */
@@ -15,26 +15,15 @@
 import { defineConfig } from 'tsdown'
 
 /**
- * Shared module-table specifiers the browser half resolves through the loader.
- *
- * Since DSH 0.2.3-alpha.2 `ui-slots`, `ui-primitives` and `ui-dockkit` are
- * dynamic plugin rows whose values are imported through `<package>/client`;
- * the module table normalizes that suffix back to the row id, so both spellings
- * are listed here to keep the bundle's `require` calls exact.
+ * Shared baseline module-table specifiers the browser half resolves through the
+ * loader. The plugin owns its icons and popover controls, so it requests no
+ * DSH Client package at runtime.
  */
 const CLIENT_EXTERNALS = [
   'react',
   'react/jsx-runtime',
   'react-dom',
   'react-dom/client',
-  '@deepseek-ai/cordis',
-  '@deepseek-ai/dsh-client-store',
-  '@deepseek-ai/dsh-client-ui-slots',
-  '@deepseek-ai/dsh-client-ui-slots/client',
-  '@deepseek-ai/dsh-client-ui-primitives',
-  '@deepseek-ai/dsh-client-ui-primitives/client',
-  '@deepseek-ai/dsh-client-ui-dockkit',
-  '@deepseek-ai/dsh-client-ui-dockkit/client',
 ]
 
 const requestedFromLoader = (specifier: string): boolean => CLIENT_EXTERNALS.includes(specifier)

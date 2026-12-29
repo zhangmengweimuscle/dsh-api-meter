@@ -21,14 +21,6 @@ const bundle = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8'
 const platform = new Map([
   ['react', require('react')],
   ['react/jsx-runtime', require('react/jsx-runtime')],
-  [
-    '@deepseek-ai/dsh-client-ui-primitives/client',
-    {
-      IconApiOutlineRegular: () => null,
-      IconRefreshOutlineRegular: () => null,
-      useDismissOnOutsidePointer: () => {},
-    },
-  ],
 ])
 
 /** The fake DOM surface the stylesheet installer touches. */
@@ -95,6 +87,12 @@ assert.deepEqual(
   { name: 'sidebar.footer.action', id: 'api-meter', locale: 'api-meter' },
 )
 assert.equal(typeof component, 'function', 'the registration must carry the panel component')
+assert.deepEqual(
+  [...bundle.matchAll(/require\("([^"]+)"\)/gu)].map(match => match[1]).filter(specifier =>
+    specifier.startsWith('@deepseek-ai/')),
+  [],
+  'the browser artifact must not load a DSH Client package as a module',
+)
 
 // The declared read contract: a same-origin GET of the exact status route on
 // arrival, and a POST only when the panel asks for a provider re-read.

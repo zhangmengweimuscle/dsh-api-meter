@@ -117,6 +117,37 @@ describe('ApiMeterPanel body', () => {
     expect(screen.queryByRole('region', { name: en['panel.title'] })).toBeNull()
   })
 
+  it('closes on an outside pointerdown, Escape, and keeps inside clicks open', () => {
+    render(<ApiMeterPanel {...props({ payload: status(), loading: false })} />)
+    const trigger = screen.getByRole('button', { name: en['trigger.aria'] })
+    fireEvent.click(trigger)
+    const panel = screen.getByRole('region', { name: en['panel.title'] })
+    fireEvent.pointerDown(panel)
+    expect(screen.queryByRole('region', { name: en['panel.title'] })).not.toBeNull()
+    fireEvent.pointerDown(document.body)
+    expect(screen.queryByRole('region', { name: en['panel.title'] })).toBeNull()
+    fireEvent.click(trigger)
+    expect(screen.queryByRole('region', { name: en['panel.title'] })).not.toBeNull()
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('region', { name: en['panel.title'] })).toBeNull()
+  })
+
+  it('keeps the panel after its trigger in tab order and returns focus on Escape', () => {
+    render(<ApiMeterPanel {...props({ payload: status(), loading: false })} />)
+    const trigger = screen.getByRole('button', { name: en['trigger.aria'] })
+    fireEvent.click(trigger)
+    const refresh = screen.getByRole('button', { name: en['panel.refresh'] })
+    const panel = screen.getByRole('region', { name: en['panel.title'] })
+    expect(trigger.getAttribute('aria-controls')).toBe(panel.id)
+    expect(screen.getAllByRole('button')).toEqual([trigger, refresh])
+    refresh.focus()
+    expect(document.activeElement).toBe(refresh)
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('region', { name: en['panel.title'] })).toBeNull()
+    expect(document.activeElement).toBe(trigger)
+    expect(trigger.getAttribute('aria-controls')).toBeNull()
+  })
+
   it('re-reads the status on open and the balance only on the refresh button', () => {
     const onRead = vi.fn()
     const onRefreshBalance = vi.fn()

@@ -1,6 +1,6 @@
 # dsh-api-meter
 
-![DSH](https://img.shields.io/badge/dsh-0.3.x-4b5563)
+![DSH](https://img.shields.io/badge/dsh-0.4.x-4b5563)
 ![Node](https://img.shields.io/badge/node-24%2B-339933)
 ![License](https://img.shields.io/badge/license-MIT-2f6f4e)
 [![Release](https://img.shields.io/github/v/release/zhangmengweimuscle/dsh-api-meter?sort=semver)](https://github.com/zhangmengweimuscle/dsh-api-meter/releases)
@@ -25,22 +25,22 @@ DeepSeek Harness 的 Web UI 插件：在侧边栏里随时看到 **API 用了多
 
 ## 安装
 
-要求：DSH **0.3.0-rc.2 或更新的 0.3.x**（在 0.3.0-rc.2 上验证），Node.js 24+。
+要求：DSH **0.4.0-rc.1 或更新的 0.4.x**（在 0.4.0-rc.1 上验证），Node.js 24+。
 
 ### 方式一：从 GitHub 安装（推荐）
 
 ```powershell
-dsh plugin --profile web add github:zhangmengweimuscle/dsh-api-meter#v0.1.1
+dsh plugin --profile web add github:zhangmengweimuscle/dsh-api-meter#v0.2.0
 ```
 
-然后重启 `dsh web`。插件仓库提交了构建产物 `lib/` 且没有安装脚本，所以**不会**出现 pnpm 的构建授权提示。
+然后重启 `dsh web`。Desktop 将 `--profile web` 换成 `--profile desktop`，安装后重启应用。插件仓库提交了构建产物 `lib/` 且没有安装脚本，所以**不会**出现 pnpm 的构建授权提示。
 
 ### 方式二：从 Release 安装 tarball
 
-在 [Releases](../../releases/latest) 下载 `dsh-api-meter-0.1.1.tgz`，然后：
+在 [Releases](../../releases/latest) 下载 `dsh-api-meter-0.2.0.tgz`，然后：
 
 ```powershell
-dsh plugin --profile web add ./dsh-api-meter-0.1.1.tgz
+dsh plugin --profile web add ./dsh-api-meter-0.2.0.tgz
 ```
 
 重启 `dsh web`。
@@ -49,7 +49,7 @@ dsh plugin --profile web add ./dsh-api-meter-0.1.1.tgz
 
 1. 终端出现 `[api-meter] monitoring: route=/api/api-meter.status counters=... credential=DEEPSEEK_API_KEY ...`；
 2. 左侧边栏底部出现「API 用量」按钮；点开面板能看到请求数与余额行（`CNY: 总额 …`）；
-3. `dsh plugin --profile web ls`（或 Plugins 页）能看到 `dsh-api-meter` 这个 bundle。
+3. `dsh plugin --profile web ls`（或 Plugins 页）能看到 `dsh-api-meter` 这个 bundle；Desktop 使用 `--profile desktop`。
 
 > 首次启动后余额行的数字来自一次向 `api.deepseek.com/user/balance` 的请求；凭据按 `apiKeyEnv`（默认 `DEEPSEEK_API_KEY`）经 harness 的凭据服务解析，不写进配置文件。
 
@@ -64,7 +64,7 @@ dsh plugin --profile web add ./dsh-api-meter-0.1.1.tgz
 
 ## 配置
 
-默认值可直接用。要改就写进 `%DSH_HOME%\profiles\web\cordis.patch.yml`（即 `dsh plugin add` 装好后的 profile patch 层）：
+默认值可直接用。要改就写进 `%DSH_HOME%\profiles\<profile>\cordis.patch.yml`（`web` 或 `desktop`，即 `dsh plugin add` 装好后的 profile patch 层）：
 
 ```yaml
 - id: api-meter
@@ -115,7 +115,7 @@ dsh plugin --profile web add ./dsh-api-meter-0.1.1.tgz
 | 面板显示「读取失败：HTTP 401」 | 浏览器会话 Cookie 没带上（正常同源请求不会发生；重新打开 `dsh web` 打印的链接） |
 | 面板显示「读取失败：HTTP 400」 | 处理器抛了异常（旧版本曾因读取未声明的 `connection` 服务而抛错）；现在处理器内的异常是带原因的 500 |
 | 面板显示「读取失败：HTTP 500」 | 处理器内部失败，原因写在响应体与终端 `[api-meter] status request failed: …` |
-| 终端没有 `[api-meter] monitoring:` | 行没进组合或包解析失败；检查 profile 的 `cordis.patch.yml` 与 `dsh plugin --profile web ls` |
+| 终端没有 `[api-meter] monitoring:` | 行没进组合或包解析失败；检查 profile 的 `cordis.patch.yml` 与 `dsh plugin --profile <profile> ls` |
 | 余额显示「凭据未配置」 | `apiKeyEnv` 指向的凭据没配；在 Settings 或 `$DSH_HOME/.credentials.yaml` 配上 API Key |
 
 ## 开发
@@ -124,7 +124,7 @@ dsh plugin --profile web add ./dsh-api-meter-0.1.1.tgz
 git clone https://github.com/zhangmengweimuscle/dsh-api-meter.git
 cd dsh-api-meter
 pnpm install
-pnpm run verify      # 类型检查 + 80 个单测 + 构建 + 两个冒烟脚本
+pnpm run verify      # 类型检查 + 82 个单测 + 构建 + 两个冒烟脚本
 ```
 
 | 文件 | 作用 |
@@ -134,11 +134,11 @@ pnpm run verify      # 类型检查 + 80 个单测 + 构建 + 两个冒烟脚本
 | `src/balance.ts` | DeepSeek `/user/balance` 读取与防御性解析 |
 | `src/config.ts` | 配置 schema（schemastery）与显式校验 |
 | `src/report.ts` | 面板 / 命令 / 工具共用的格式化 |
-| `src/client/` | 浏览器半：`ApiMeterPanel.tsx`、轮询 feed、词典、样式、入口 |
+| `src/client/` | 浏览器半：`ApiMeterPanel.tsx`、轮询 feed、词典、样式、自带图标与弹层关闭逻辑、入口 |
 | `scripts/smoke-*.mjs` | 不依赖浏览器 / 真实宿主，分别回放浏览器半与 Host 半 |
 | `tests/` | 单测（折叠、余额、报告、配置、feed、面板渲染） |
 
-改完代码后：`pnpm run build` 重新生成 `lib/`（构建是确定性的；`lib/` 要一起提交，CI 会核对）。Host 半重新构建后需要重启 `dsh web`；浏览器半由 client HMR 监视 `lib/client.js` 自动重载。
+改完代码后：`pnpm run build` 重新生成 `lib/`（构建是确定性的；`lib/` 要一起提交，CI 会核对）。Host 半重新构建后需要重启对应 DSH 进程（Desktop 重启应用）；浏览器半在支持 Client HMR 的运行环境会重载 `lib/client.js`。
 
 发布流程见 [docs/PUBLISH.md](docs/PUBLISH.md)。
 
@@ -146,6 +146,7 @@ pnpm run verify      # 类型检查 + 80 个单测 + 构建 + 两个冒烟脚本
 
 | DSH 版本 | 适配条目 |
 |---|---|
+| 0.4.0-rc.1 | 依赖与 `engines.dsh = ^0.4.0-rc.1` 对齐到 0.4；Host 的事件、凭据、路由、命令与工具接口保持兼容；浏览器半不再把 `@deepseek-ai/dsh-client-ui-primitives/client` 当作模块加载，自备图标和弹层关闭逻辑，仅外置 React；弹层改用不透明 `--dsw-alias-bg-overlay` 背景，支持外部点击与 Esc 关闭，按 Tab 可进入刷新按钮，Esc 后焦点回到触发器 |
 | 0.3.0-rc.2 | 浏览器半改用 `<package>/client` 导入与 React 19，图标改用新命名；`data-plugin` 归还模块系统，自注入样式改用自有属性；`engines.dsh = ^0.3.0-rc.2` |
 | 0.1.6-alpha.1 | 初版 |
 

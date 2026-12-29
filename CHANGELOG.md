@@ -2,6 +2,24 @@
 
 版本号使用 `vX.Y.Z` 标签发布，见 [发布流程](docs/PUBLISH.md)。
 
+## [0.2.0] - 2026-12-29
+
+适配 DSH `0.4.0-rc.1`。
+
+### 适配
+
+- `engines.dsh` 改为 `^0.4.0-rc.1`，开发依赖同步到 DSH `0.4.0-rc.1`、Cordis 4.3、Schemastery 3.21。
+- 核对 0.4 运行时接口：`session/event`、`connection.fetch`、`credentials.resolve`、`tools.register`、`commands.register`、`sidebar.footer.action` 与 `wide` 属性均保持兼容，原有 Host 逻辑无需改写。
+- 浏览器半去掉对 `@deepseek-ai/dsh-client-ui-primitives/client` 的运行时依赖，改为插件自带图标和弹层交互；构建产物只请求 React 基线模块。
+- 弹层改用不透明的 `--dsw-alias-bg-overlay` 背景，避免半透明菜单 token 在没有模糊层时透出侧边栏底层文字。
+- 弹层补充 Esc 关闭并归还焦点；调整 DOM 顺序，使 Tab 可从触发器进入「立即刷新」，同时保留点击外部关闭与点击面板内部不关闭的行为。
+
+### 验证
+
+- 类型检查、82 个单元测试、确定性构建与 Host / Client 冒烟测试全部通过。
+- 在本机 DSH Desktop `0.4.0-rc.1` 实际安装并验证：侧边栏入口渲染、面板数据读取、右上角余额刷新、Tab 进入刷新按钮、Esc 关闭并归还焦点与 `api_meter` 工具；Host / Client 冒烟测试另覆盖 `/usage` 的注册与输出。
+- 配置字段与 `usage.json` 存储格式未变，已有配置和计数文件可继续使用。
+
 ## [0.1.1] - 2026-12-16
 
 首次公开发布。

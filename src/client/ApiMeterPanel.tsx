@@ -5,23 +5,20 @@
  * @module dsh-api-meter/src/client/ApiMeterPanel
  */
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import {
-  IconApiOutlineRegular,
-  IconRefreshOutlineRegular,
-  useDismissOnOutsidePointer,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import { formatCount, formatTokens } from '../report.ts'
 import type { BalanceView, MeterStatus, TokenTotals } from '../shared.ts'
 import type { ApiMeterFace } from './face.ts'
+import { IconApiOutlineRegular, IconRefreshOutlineRegular } from './icons.tsx'
 import {
   BADGE_CLASS, BADGE_COUNT_CLASS, BADGE_LABEL_CLASS, BODY_CLASS, ERROR_CLASS, HEADER_CLASS,
   ICON_BUTTON_CLASS, LAYER_CLASS, MODEL_CLASS, MODEL_HEAD_CLASS, MODEL_LINE_CLASS, NOTE_CLASS,
   PANEL_CLASS, RAIL_CLASS, ROW_CLASS, SECTION_CLASS, SECTION_TITLE_CLASS, TITLE_CLASS, VALUE_CLASS,
 } from './styles.ts'
 import { NS } from './locales.ts'
+import { useDismissOnOutsidePointer } from './useDismissOnOutsidePointer.ts'
 
 /** Full props of the sidebar footer action. */
 export type ApiMeterPanelProps =
@@ -55,7 +52,10 @@ export function ApiMeterPanel({ wide, useMeter, onRead, onRefreshBalance, t }: A
   const snapshot = useMeter(value => value)
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const panelId = useId()
   const [anchor, setAnchor] = useState<{ left: number; bottom: number }>()
+  const restoreTriggerFocus = useCallback(() => { triggerRef.current?.focus() }, [])
 
   // The panel is position: fixed (the sidebar clips overflow), so it hugs the
   // trigger through a measured offset instead of document flow.
@@ -72,7 +72,7 @@ export function ApiMeterPanel({ wide, useMeter, onRead, onRefreshBalance, t }: A
     return () => { window.removeEventListener('resize', place) }
   }, [open])
 
-  useDismissOnOutsidePointer(rootRef, open, setOpen)
+  useDismissOnOutsidePointer(rootRef, open, setOpen, restoreTriggerFocus)
 
   // Opening the panel only re-reads the host status: the provider's balance is
   // re-read by the explicit refresh button, so toggling the panel never turns
@@ -93,8 +93,26 @@ export function ApiMeterPanel({ wide, useMeter, onRead, onRefreshBalance, t }: A
       className={wide ? LAYER_CLASS : `${LAYER_CLASS} ${RAIL_CLASS}`}
       data-api-meter
     >
+      <button
+        ref={triggerRef}
+        type="button"
+        className={BADGE_CLASS}
+        aria-label={t('trigger.aria')}
+        aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
+        data-api-meter-trigger
+        onClick={() => { setOpen(value => !value) }}
+      >
+        <IconApiOutlineRegular size={wide ? 16 : 18} />
+        {wide && (
+          <>
+            <span className={BADGE_LABEL_CLASS}>{t('trigger.label')}</span>
+            <span className={BADGE_COUNT_CLASS}>{figure}</span>
+          </>
+        )}
+      </button>
       {open && anchor !== undefined && (
-        <section className={PANEL_CLASS} style={anchor} aria-label={t('panel.title')}>
+        <section id={panelId} className={PANEL_CLASS} style={anchor} aria-label={t('panel.title')}>
           <header className={HEADER_CLASS}>
             <span className={TITLE_CLASS}>{t('panel.title')}</span>
             <button
@@ -205,22 +223,6 @@ export function ApiMeterPanel({ wide, useMeter, onRead, onRefreshBalance, t }: A
           </div>
         </section>
       )}
-      <button
-        type="button"
-        className={BADGE_CLASS}
-        aria-label={t('trigger.aria')}
-        aria-expanded={open}
-        data-api-meter-trigger
-        onClick={() => { setOpen(value => !value) }}
-      >
-        <IconApiOutlineRegular size={wide ? 16 : 18} />
-        {wide && (
-          <>
-            <span className={BADGE_LABEL_CLASS}>{t('trigger.label')}</span>
-            <span className={BADGE_COUNT_CLASS}>{figure}</span>
-          </>
-        )}
-      </button>
     </div>
   )
 }
